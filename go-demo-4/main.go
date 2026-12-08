@@ -1,20 +1,36 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math/rand/v2"
+)
+
+type account struct {
+	login    string
+	password string
+	url      string
+}
 
 func main() {
-	a := 2
-	double(&a)
-	fmt.Println(a)
-}
-
-func double(num *int) {
-	*num = *num * 2
-}
-
-func reverse(arr *[]int) {
-	s := *arr
-	for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {
-		s[i], s[j] = s[j], s[i]
+	rand.IntN(10)
+	login := promptData("")
+	password := promptData("")
+	url := promptData("")
+	myAccount := account{
+		login:    login,
+		url:      url,
+		password: password,
 	}
+	output(&myAccount)
+}
+
+func promptData(prompt string) string {
+	fmt.Print(prompt)
+	var res string
+	fmt.Scan(&res)
+	return res
+}
+
+func output(acc *account) {
+	fmt.Println(acc.login, acc.password, acc.url)
 }

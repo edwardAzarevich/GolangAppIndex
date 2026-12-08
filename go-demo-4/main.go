@@ -11,8 +11,10 @@ type account struct {
 	url      string
 }
 
+var letterRunes = []rune("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_-!№")
+
 func main() {
-	rand.IntN(10)
+	fmt.Println((rand.IntN(10)))
 	login := promptData("")
 	password := promptData("")
 	url := promptData("")
@@ -33,4 +35,12 @@ func promptData(prompt string) string {
 
 func output(acc *account) {
 	fmt.Println(acc.login, acc.password, acc.url)
+}
+
+func generatePassword(n int) string {
+	res := make([]rune, n)
+	for i := range res {
+		res[i] = letterRunes[rand.IntN(len(letterRunes))]
+	}
+	return string(res)
 }

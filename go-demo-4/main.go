@@ -26,15 +26,22 @@ func (acc *account) generatePassword(n int) {
 }
 
 func newAccaunt(login, password, urlString string) (*account, error) {
+	if login == "" {
+		return nil, errors.New("Invalid LODIN")
+	}
 	_, err := url.ParseRequestURI(urlString)
 	if err != nil {
 		return nil, errors.New("Invalid URL")
 	}
-	return &account{
+	NewAcc := &account{
 		url:      urlString,
 		login:    login,
 		password: password,
-	}, nil
+	}
+	if NewAcc.password == "" {
+		NewAcc.generatePassword(12)
+	}
+	return NewAcc, nil
 }
 
 var letterRunes = []rune("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_-!№")
@@ -46,7 +53,7 @@ func main() {
 	url := promptData("Input URL")
 	myAccount, error := newAccaunt(login, password, url)
 	if error != nil {
-		fmt.Println("Invalid format URL")
+		fmt.Println("Invalid format URL or LOGIN")
 		return
 	}
 	fmt.Println(error)
@@ -58,6 +65,6 @@ func main() {
 func promptData(prompt string) string {
 	fmt.Print(prompt)
 	var res string
-	fmt.Scan(&res)
+	fmt.Scanln(&res)
 	return res
 }

@@ -46,15 +46,3 @@ func promptData(prompt string) string {
 	fmt.Scan(&res)
 	return res
 }
-
-func output(acc *account) {
-	fmt.Println(acc.login, acc.password, acc.url)
-}
-
-func generatePassword(n int) string {
-	res := make([]rune, n)
-	for i := range res {
-		res[i] = letterRunes[rand.IntN(len(letterRunes))]
-	}
-	return string(res)
-}

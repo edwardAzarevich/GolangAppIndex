@@ -1,8 +1,10 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math/rand/v2"
+	"net/url"
 )
 
 type account struct {
@@ -23,12 +25,16 @@ func (acc *account) generatePassword(n int) {
 	acc.password = string(res)
 }
 
-func newAccaunt(login, password, url string) *account {
+func newAccaunt(login, password, urlString string) (*account, error) {
+	_, err := url.ParseRequestURI(urlString)
+	if err != nil {
+		return nil, errors.New("Invalid URL")
+	}
 	return &account{
-		url:      url,
+		url:      urlString,
 		login:    login,
 		password: password,
-	}
+	}, nil
 }
 
 var letterRunes = []rune("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_-!№")
@@ -38,7 +44,12 @@ func main() {
 	login := promptData("Input login")
 	password := promptData("Input password")
 	url := promptData("Input URL")
-	myAccount := newAccaunt(login, password, url)
+	myAccount, error := newAccaunt(login, password, url)
+	if error != nil {
+		fmt.Println("Invalid format URL")
+		return
+	}
+	fmt.Println(error)
 	myAccount.generatePassword(12)
 	myAccount.outputPassword()
 	fmt.Println(myAccount)

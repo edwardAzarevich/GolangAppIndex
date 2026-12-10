@@ -23,6 +23,14 @@ func (acc *account) generatePassword(n int) {
 	acc.password = string(res)
 }
 
+func newAccaunt(login, password, url string) *account {
+	return &account{
+		url:      url,
+		login:    login,
+		password: password,
+	}
+}
+
 var letterRunes = []rune("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_-!№")
 
 func main() {
@@ -30,11 +38,7 @@ func main() {
 	login := promptData("Input login")
 	password := promptData("Input password")
 	url := promptData("Input URL")
-	myAccount := account{
-		login:    login,
-		url:      url,
-		password: password,
-	}
+	myAccount := newAccaunt(login, password, url)
 	myAccount.generatePassword(12)
 	myAccount.outputPassword()
 	fmt.Println(myAccount)

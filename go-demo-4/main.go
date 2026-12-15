@@ -1,6 +1,7 @@
 package main
 
 import (
+	"demo/password/account"
 	"fmt"
 	"math/rand/v2"
 )
@@ -10,14 +11,13 @@ func main() {
 	login := promptData("Input login")
 	password := promptData("Input password")
 	url := promptData("Input URL")
-	myAccount, error := newAccauntWithTimeStamp(login, password, url)
+	myAccount, error := account.NewAccauntWithTimeStamp(login, password, url)
 	if error != nil {
 		fmt.Println("Invalid format URL or LOGIN")
 		return
 	}
 	fmt.Println(error)
-	myAccount.generatePassword(12)
-	myAccount.outputPassword()
+	myAccount.OutputPassword()
 	fmt.Println(myAccount)
 }
 

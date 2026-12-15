@@ -1,4 +1,4 @@
-package main
+package account
 
 import (
 	"errors"
@@ -22,7 +22,7 @@ type accountWithTimestamp struct {
 	account
 }
 
-func (acc *account) outputPassword() {
+func (acc *account) OutputPassword() {
 	fmt.Println(acc.login, acc.password, acc.url)
 }
 
@@ -34,7 +34,7 @@ func (acc *account) generatePassword(n int) {
 	acc.password = string(res)
 }
 
-func newAccauntWithTimeStamp(login, password, urlString string) (*accountWithTimestamp, error) {
+func NewAccauntWithTimeStamp(login, password, urlString string) (*accountWithTimestamp, error) {
 	if login == "" {
 		return nil, errors.New("Invalid LODIN")
 	}

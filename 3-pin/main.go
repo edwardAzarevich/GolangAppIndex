@@ -27,6 +27,17 @@ func newBin(id string, private bool, createdAt time.Time, name string) (*Bin, er
 	}, nil
 }
 
+type BinList struct {
+	binList []Bin
+}
+
+func newBinList() (*BinList, error) {
+	newBin := []Bin{}
+	return &BinList{
+		binList: newBin,
+	}, nil
+}
+
 func main() {
 
 }

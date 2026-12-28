@@ -2,11 +2,13 @@ package main
 
 import (
 	"demo/password/account"
+	"demo/password/files"
 	"fmt"
 	"math/rand/v2"
 )
 
 func main() {
+	files.WriteFile("Hello! New massage", "flie.txt")
 	fmt.Println((rand.IntN(10)))
 	login := promptData("Input login")
 	password := promptData("Input password")

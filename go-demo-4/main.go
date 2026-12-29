@@ -8,7 +8,8 @@ import (
 )
 
 func main() {
-	files.WriteFile("Hello! New massage", "flie.txt")
+	files.ReadFile()
+	files.WriteFile("Hello! New massage", "file.txt")
 	fmt.Println((rand.IntN(10)))
 	login := promptData("Input login")
 	password := promptData("Input password")

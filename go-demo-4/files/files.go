@@ -13,6 +13,7 @@ func WriteFile(content string, name string) {
 	if err != nil {
 		fmt.Println(err)
 	}
+	defer file.Close()
 	_, err = file.WriteString(content)
 	if err != nil {
 		file.Close()
@@ -20,5 +21,4 @@ func WriteFile(content string, name string) {
 		return
 	}
 	fmt.Println("Write success")
-	file.Close()
 }
